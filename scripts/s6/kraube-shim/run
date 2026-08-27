@@ -1,0 +1,9 @@
+#!/bin/sh
+# kraube-cc-shim: маскировка запросов под Claude Code перед kraube
+# (нормализация имён инструментов mcp__* + чистка system) — см. scripts/cc-shim.py.
+# Установка: положите в $HERMES_HOME/s6-services/kraube-shim/run, chmod +x,
+# зарегистрируйте в /run/service так же, как сервис kraube.
+# HERMES_HOME по умолчанию: ~/.hermes — поправьте под свою установку.
+
+HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+exec /usr/bin/env python3 "$HERMES_HOME/scripts/kraube-cc-shim.py"

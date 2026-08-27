@@ -1,0 +1,20 @@
+#!/bin/sh
+# kraube-serve: локальный шлюз Claude-подписки -> Anthropic Messages API.
+# Установка: положите в $HERMES_HOME/s6-services/kraube/run, chmod +x,
+# затем: cp -r $HERMES_HOME/s6-services/kraube /run/service/kraube
+#        /command/s6-svscanctl -a /run/service
+# Отредактируйте KRAUBE_BIN под свой путь сборки (см. SKILL.md, шаг 1).
+
+export HOME="${HOME:-/root}"
+export KRAUBE_CREDENTIALS_PATH="${KRAUBE_CREDENTIALS_PATH:-$HOME/.config/kraube/credentials.json}"
+export PATH="$HOME/go/bin:$HOME/gopath/bin:/usr/local/bin:/usr/bin:/bin"
+
+KRAUBE_BIN="${KRAUBE_BIN:-$HOME/gopath/bin/kraube}"
+
+# s6-svscan обычно работает от root — понижаем привилегии до текущего владельца.
+# Замените hermes на своего пользователя, если он другой.
+RUN_AS="${KRAUBE_USER:-hermes}"
+if [ "$(id -u)" = 0 ]; then
+  exec s6-setuidgid "$RUN_AS" "$KRAUBE_BIN" serve --listen 127.0.0.1:8787
+fi
+exec "$KRAUBE_BIN" serve --listen 127.0.0.1:8787

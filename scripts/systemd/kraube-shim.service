@@ -1,0 +1,12 @@
+[Unit]
+Description=kraube-cc-shim — Claude Code identity shim (127.0.0.1:8788 -> kraube:8787)
+After=kraube.service
+
+[Service]
+Environment=HERMES_HOME=%h/.hermes
+ExecStart=/usr/bin/env python3 %h/.hermes/scripts/kraube-cc-shim.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

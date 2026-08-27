@@ -1,0 +1,12 @@
+[Unit]
+Description=kraube — Claude subscription gateway (Anthropic Messages API on 127.0.0.1:8787)
+After=network-online.target
+
+[Service]
+Environment=KRAUBE_CREDENTIALS_PATH=%h/.config/kraube/credentials.json
+ExecStart=%h/gopath/bin/kraube serve --listen 127.0.0.1:8787
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

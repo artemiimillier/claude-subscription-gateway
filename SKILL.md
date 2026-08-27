@@ -1,6 +1,6 @@
 ---
 name: claude-subscription-gateway
-description: "Run Hermes on a Claude subscription via kraube gateway + anonymizing shim."
+description: "Настройка Hermes на работу по подписке Claude: kraube + обезличенный shim."
 version: 1.0.0
 author: artemiimillier
 license: MIT
